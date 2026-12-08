@@ -6,6 +6,7 @@ v2.0
 * Added gamepad shift buttons: hold one for a second set of button bindings
 * Added 'Faster loading from storage folder' option to the launcher settings
 * Added Sigma Touch to the Other apps screen
+* Jedi Knight: Faster strafing on the touch movement stick
 * TFE: Fixed the game sometimes quitting or showing errors on the first start after installing or updating
 * TFE: Fixed black screen after leaving and returning to the game on PowerVR devices
 * TFE: Forcing GLES 2.0 no longer resets the renderer setting to Software
@@ -13,6 +14,8 @@ v2.0
 * OpenJK: Fixed crash when loading a level at reduced resolution on PowerVR devices
 * Fixed the launcher sometimes crashing when returning from a game
 * Fixed gamepad settings sometimes not working when opened from in-game
+* Jedi Knight: Fixed the 'Remove' button not deleting a player profile
+* Jedi Knight: Fixed sound carrying on playing after leaving the game
 * Fixed oversized engine icons in the launcher
 * Improved reliability of games stored in the storage folder
 * Now requires Android 5.0 or newer
