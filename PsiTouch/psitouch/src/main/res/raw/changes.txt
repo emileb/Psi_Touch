@@ -8,7 +8,7 @@ v2.0
 * Added Sigma Touch to the Other apps screen
 * Jedi Knight: Faster strafing on the touch movement stick
 * A crash now saves its details to the end of the log (View last log)
-* Jedi Knight: Cleaner log file
+* Cleaner log files: no blank lines between entries or harmless driver warnings
 * TFE: Fixed the game sometimes quitting or showing errors on the first start after installing or updating
 * TFE: Fixed black screen after leaving and returning to the game on PowerVR devices
 * TFE: Forcing GLES 2.0 no longer resets the renderer setting to Software
