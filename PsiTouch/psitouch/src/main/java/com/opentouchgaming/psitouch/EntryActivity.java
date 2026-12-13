@@ -158,8 +158,8 @@ public class EntryActivity extends FragmentActivity
                                "openjkdf2",
                                "",
                                new String[]{"dev"},
-                               // arm64-only, SDL3 (app3000). libopenal-soft.so is a DT_NEEDED of
-                               // libopenjkdf2.so so the linker pulls it in itself.
+                               // SDL3 (app3000). libSDL3_mixer.so and libopenal-soft.so are DT_NEEDED
+                               // of libopenjkdf2.so so the linker pulls them in itself.
                                new String[][]{{"touchcontrols", "z", "openjkdf2"}},
                                "",
                                GamepadDefinitions.getDefinition(AppInfo.Apps.PSI_TOUCH),

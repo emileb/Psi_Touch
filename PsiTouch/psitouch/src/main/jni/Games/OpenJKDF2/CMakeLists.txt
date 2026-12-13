@@ -2,8 +2,8 @@ cmake_minimum_required(VERSION 4.1)
 project(openjkdf2_builder)
 
 # OpenJKDF2 is an SDL3 engine (unlike TFE / OpenJK, which are SDL2), so it uses
-# the SDL-3.x checkout and the libSDL3.so built by ndk-build (SDL3_ENABLED=1 in
-# jni/Android.mk).
+# the SDL-3.x checkout and the libSDL3.so / libSDL3_mixer.so built by ndk-build
+# (SDL3_ENABLED=1, SDL3_MIXER_ENABLED=1 in jni/Android.mk).
 set(SDL3_ANDROID_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/../../SDL2_OpenTouch/SDL-3.x/include")
 set(SDL2_ANDROID_LIBS_DIR "${CMAKE_SOURCE_DIR}/../../../libs/${ANDROID_ABI}")
 set(CLIBS_DIR "${CMAKE_SOURCE_DIR}/../../Clibs_OpenTouch")
@@ -34,9 +34,11 @@ add_library(saffal SHARED IMPORTED)
 set_target_properties(saffal PROPERTIES IMPORTED_LOCATION "${SDL2_ANDROID_LIBS_DIR}/libsaffal.so")
 
 # Consumed by the engine's cmake_modules/plat_android_opentouch.cmake, which
-# wraps these as the SDL::SDL / OpenAL::OpenAL targets its build expects.
+# wraps these as the SDL::SDL / SDL::Mixer / OpenAL::OpenAL targets its build expects.
 set(OPENTOUCH_SDL3_LIBRARY "${SDL2_ANDROID_LIBS_DIR}/libSDL3.so")
 set(OPENTOUCH_SDL3_INCLUDE_DIR "${SDL3_ANDROID_INCLUDE_DIR}")
+set(OPENTOUCH_SDL3_MIXER_LIBRARY "${SDL2_ANDROID_LIBS_DIR}/libSDL3_mixer.so")
+set(OPENTOUCH_SDL3_MIXER_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/../../SDL2_OpenTouch/SDL3_mixer/include")
 set(OPENTOUCH_OPENAL_LIBRARY "${OPENAL_LIBRARY}")
 set(OPENTOUCH_OPENAL_INCLUDE_DIR "${OPENAL_INCLUDE_DIR}")
 set(OPENTOUCH_CLIBS_DIR "${CLIBS_DIR}")
