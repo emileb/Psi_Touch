@@ -15,7 +15,10 @@ class OpenJKDF2Launcher : GameLauncherInterface
 {
     private val log = DebugLog(DebugLog.Module.CONTROLS, "OpenJKDF2Launcher")
 
-    val SUB_DIR = "JKDF2"
+    val SUB_DIR = "OPENJK2"
+
+    val GAME_DF2 = 0
+    val GAME_MOTS = 1
 
     val WEAPON_WHEEL_NBR = 10
 
@@ -27,14 +30,18 @@ class OpenJKDF2Launcher : GameLauncherInterface
 
         File(runDirectory).mkdirs()
 
-        // The engine's own required-asset list (src/Main/InstallHelper.c), in the
+        // The engine's own required-asset lists (src/Main/InstallHelper.c), in the
         // case a Steam/GOG install actually has. File names are matched
         // case-insensitively by the check; the directory part is not on SAF storage,
         // so the capitalised folder names matter. The engine itself opens everything
         // case-insensitively (fcaseopen).
-        SubGame.addGame(availableSubGames, runDirectory, secondaryDirectory, SUB_DIR, "", 0, WEAPON_WHEEL_NBR,
-                arrayOf("Episode/JK1.GOB", "Resource/Res1hi.gob", "Resource/Res2.gob", "Resource/JK_.CD"), R.drawable.jkdf2_icon, "Jedi Knight: Dark Forces II",
+        SubGame.addGame(availableSubGames, runDirectory, secondaryDirectory, "JKDF2", "JKDF2", GAME_DF2, WEAPON_WHEEL_NBR,
+                arrayOf("JKDF2/Episode/JK1.GOB", "JKDF2/Resource/Res1hi.gob", "JKDF2/Resource/Res2.gob", "JKDF2/Resource/JK_.CD"), R.drawable.jkdf2_icon, "Dark Forces II",
                 "Copy your Jedi Knight folders (Episode, Resource, MUSIC) to: ", "Put your Jedi Knight files here.txt")
+
+        SubGame.addGame(availableSubGames, runDirectory, secondaryDirectory, "JDMOTS", "JDMOTS", GAME_MOTS, WEAPON_WHEEL_NBR,
+                arrayOf("JDMOTS/Episode/JKM.GOO", "JDMOTS/Resource/JKMRES.GOO", "JDMOTS/Resource/JKMsndLO.goo", "JDMOTS/Resource/JK_.CD"), R.drawable.jkdf2_icon, "Mysteries of the Sith",
+                "Copy your Mysteries of the Sith folders (Episode, Resource, MUSIC) to: ", "Put your Mysteries of the Sith files here.txt")
 
         for (game in availableSubGames)
         {
@@ -72,7 +79,13 @@ class OpenJKDF2Launcher : GameLauncherInterface
         var args = ""
         if (subGame.rootPath != null)
         {
-            args += " --gamepath " + Utils.quoteString(subGame.rootPath)
+            args += " --gamepath " + Utils.quoteString(subGame.fullPath)
+        }
+
+        // Asset detection would find MoTS too, but only after the user-files dir is picked.
+        if (subGame.gameType == GAME_MOTS)
+        {
+            args += " -motsCompat"
         }
 
         return args

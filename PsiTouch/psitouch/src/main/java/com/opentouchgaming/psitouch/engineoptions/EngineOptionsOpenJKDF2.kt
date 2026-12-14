@@ -51,11 +51,10 @@ class EngineOptionsOpenJKDF2 : EngineOptionsInterface
 
         GamepadConfigWidget(activity, binding.gamepadConfigSpinner.root, GAMEPAD_CONFIG_KEY)
 
-        // Phase 1: the engine still writes its config/saves next to the game data
-        // (player/, openjkdf2.json), so nothing under user_files to delete yet.
+        // DF2 and MoTS each keep their config/saves in their own user_files folder.
         DeleteDataWidget(
             activity, binding.deleteDataButton.root,
-            "Delete all Jedi Knight settings files?", arrayOf("/openjkdf2/"), arrayOf(""),
+            "Delete all Jedi Knight settings files?", arrayOf("/openjkdf2/", "/openjkmots/"), arrayOf(""),
             "", arrayOf(""), arrayOf("")
         )
 

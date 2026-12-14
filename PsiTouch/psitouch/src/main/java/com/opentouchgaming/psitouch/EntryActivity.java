@@ -192,6 +192,7 @@ public class EntryActivity extends FragmentActivity
                 new UserFilesDialog.UserFileEntryDescription("Jedi Outcast", "", R.drawable.jo_icon, "jo"),
                 new UserFilesDialog.UserFileEntryDescription("Jedi Academy MP", "", R.drawable.jk_icon, "jamp"),
                 new UserFilesDialog.UserFileEntryDescription("Jedi Knight (DF2)", "", R.drawable.jkdf2_icon, "openjkdf2"),
+                new UserFilesDialog.UserFileEntryDescription("Jedi Knight (MoTS)", "", R.drawable.jkdf2_icon, "openjkmots"),
 
                 new UserFilesDialog.UserFileEntryDescription("Mod setups", "", R.drawable.ic_baseline_file_copy, "loadouts"),
                 new UserFilesDialog.UserFileEntryDescription("Gamepad setups", "", R.drawable.ic_baseline_file_copy, "gamepad"),
