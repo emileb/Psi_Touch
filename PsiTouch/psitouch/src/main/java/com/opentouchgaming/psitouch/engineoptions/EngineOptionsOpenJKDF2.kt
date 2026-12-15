@@ -13,6 +13,7 @@ import com.opentouchgaming.androidcore.GameEngine
 import com.opentouchgaming.androidcore.ui.widgets.DeleteDataWidget
 import com.opentouchgaming.androidcore.ui.widgets.GamepadConfigWidget
 import com.opentouchgaming.androidcore.ui.widgets.ResolutionOptionsWidget
+import com.opentouchgaming.androidcore.ui.widgets.SwitchWidget
 import com.opentouchgaming.psitouch.R
 import com.opentouchgaming.psitouch.databinding.DialogOptionsOpenjkdf2Binding
 
@@ -34,6 +35,10 @@ class EngineOptionsOpenJKDF2 : EngineOptionsInterface
 
     val GAMEPAD_CONFIG_KEY = "openjkdf2_gamepad_config"
 
+    // The game strafes at 70% and backs up at 50% of forward speed, which feels slow on a stick.
+    val FULL_SPEED_MOVE_PREFIX = "openjkdf2_full_speed_move"
+    val FULL_SPEED_MOVE_DEFAULT = true
+
     override fun showDialog(activity: Activity, engine: GameEngine, version: Int, update: Function<Int, Void>)
     {
         binding = DialogOptionsOpenjkdf2Binding.inflate(activity.layoutInflater)
@@ -48,6 +53,10 @@ class EngineOptionsOpenJKDF2 : EngineOptionsInterface
         // Framebuffer scaler resolution (handled by the app's SDL layer): the
         // engine sees a smaller window and sizes its scene FBO from it.
         resolutionOptionsWidget = ResolutionOptionsWidget(activity, binding.glResolution.root, PREFIX, RESOLUTION_DEFAULT)
+
+        SwitchWidget(activity, binding.fullSpeedMoveSwitch.root, "Full-speed strafing",
+            "Strafe and move backwards as fast as forwards. Turn off for the original speeds.",
+            FULL_SPEED_MOVE_PREFIX, FULL_SPEED_MOVE_DEFAULT, R.drawable.setting_gear)
 
         GamepadConfigWidget(activity, binding.gamepadConfigSpinner.root, GAMEPAD_CONFIG_KEY)
 
@@ -84,6 +93,8 @@ class EngineOptionsOpenJKDF2 : EngineOptionsInterface
         // Must be non-null: PsiFragment concatenates runInfo.args into the command
         // line, and a null here becomes the literal string "null".
         info.args = " "
+        if (SwitchWidget.fetchValue(AppInfo.getContext(), FULL_SPEED_MOVE_PREFIX, FULL_SPEED_MOVE_DEFAULT))
+            info.args += "--fullspeedmove "
 
         info.gamepadConfig = GamepadConfigWidget.fetchValue(AppInfo.getContext(), GAMEPAD_CONFIG_KEY)
 

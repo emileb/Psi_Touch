@@ -20,6 +20,10 @@
             layout="@layout/widget_view_resolution_select" />
 
         <include
+            android:id="@+id/full_speed_move_switch"
+            layout="@layout/widget_view_switch" />
+
+        <include
             android:id="@+id/gamepad_config_spinner"
             layout="@layout/widget_view_gamepad_config" />
 
