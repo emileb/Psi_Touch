@@ -2,7 +2,9 @@
 BUILD WITH: ~/Library/Android/sdk/ndk/27.3.13750724/ndk-build -j20
 
 v2.0 RC4
+* Jedi Knight: Added support for high-resolution texture packs (jkgfxmod): put the jkgm folder in the game folder
 * Jedi Knight: Added 'Full-speed strafing' option (on by default): strafe and move backwards as fast as forwards
+* Jedi Knight: Joystick look (touch and gamepad) is faster, and the look sensitivity sliders now speed it up
 
 v2.0 RC3
 * Added Jedi Knight: Mysteries of the Sith (in the Jedi Knight engine)
